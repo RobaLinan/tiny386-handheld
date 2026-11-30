@@ -232,7 +232,7 @@ P4-specific notes:
   USB connection keeps the board powered, so unplug both Type-C ports first.
   `battery.c` samples a 10k/10k divider on GPIO51/ADC2_CH2 and draws the charge
   percentage at the top-right of the picture (green >= 50%, yellow 20-49%,
-  red < 20%).
+  red < 20%). The boot menu status line shows the same reading as `BAT nn%`.
 - Gamepad: the 3x4 matrix (Up/Down/Left/Right, A/B/C/D, Select/OK/L2/R2) and a
   M5Stack Unit Joystick2 hall-effect stick feed the PS/2 keyboard. The stick is
   an I2C device (`0x63`) on the shared ES8311/GT911 bus, wired to P1 pin 23

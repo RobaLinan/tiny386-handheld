@@ -19,6 +19,7 @@
 #include "common.h"
 #include "gamepad.h"
 #include "wifi.h"
+#include "battery.h"
 #include "../../ini.h"
 
 extern const uint8_t vgafont16[256 * 16];
@@ -363,17 +364,23 @@ static void stage_strip(void)
 
 static uint16_t *status_stage;
 static char status_last[128];
+static int batt_last = -2;
 
 static void draw_status_line(int force)
 {
 	char line[128];
+	char bat[16];
+	int batt = battery_get_percent();
+	int bat_w;
+	uint16_t bat_c;
 
 	if (!status_stage || !menu_fb)
 		return;
 	wifi_status_line(line, sizeof(line));
-	if (!force && !strcmp(line, status_last))
+	if (!force && !strcmp(line, status_last) && batt == batt_last)
 		return;
 	snprintf(status_last, sizeof(status_last), "%s", line);
+	batt_last = batt;
 
 	for (int y = STATUS_Y; y < STATUS_Y + STATUS_H; y++) {
 		int v = 8 + y / 24;
@@ -383,6 +390,16 @@ static void draw_status_line(int force)
 			menu_fb[x * MENU_H + y] = c;
 	}
 	draw_text_shadow(menu_fb, MENU_H, 16, STATUS_Y + 6, line, 1, 0xFFFF);
+
+	if (batt < 0)
+		snprintf(bat, sizeof(bat), "BAT --");
+	else
+		snprintf(bat, sizeof(bat), "BAT %d%%", batt);
+	bat_c = batt < 0 ? 0xFFFF : batt >= 50 ? 0x07E0 :
+		batt >= 20 ? 0xFFE0 : 0xF800;
+	bat_w = (int) strlen(bat) * 8;
+	draw_text_shadow(menu_fb, MENU_H, MENU_W - bat_w - 16, STATUS_Y + 6,
+			 bat, 1, bat_c);
 
 	for (int x = 0; x < MENU_W; x++)
 		for (int y = STATUS_Y; y < STATUS_Y + STATUS_H; y++)
