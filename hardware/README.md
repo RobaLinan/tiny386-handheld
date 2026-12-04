@@ -101,9 +101,8 @@ after assembly, set `InvertX`/`InvertY` in the `[gamepad]` section of
 `cad/handheld-case.FCStd` is the FreeCAD source; print exports are
 `case-front.3mf`, `case-back.3mf`, `case-button.3mf`, `case-dpad.3mf` and
 `case-battery-cover.3mf` (any 3MF-capable slicer; front/button/source updated
-2026-12-04 to the printed revision). The 18650 holder model used for the
-battery bay is a third-party design and is not redistributed here; use your own
-holder or its original source.
+2026-12-04 to the printed revision). `cad/18650-battery-holder.FCStd` is the
+battery bay holder model.
 
 Photos of the assembled unit and the internals are in `photos/`.
 
