@@ -176,6 +176,15 @@ with bare-metal ESP32 handheld ports added for running MS-DOS games from an SD c
 The carrier PCB (3x4 key matrix + joystick header), the full P1/JP1 pinout and
 the FreeCAD/3MF case are in [hardware/README.md](hardware/README.md).
 
+Photos (assembled unit, the touch menu with the battery reading in the status
+line, and the internals running a game):
+
+![Assembled handheld](hardware/photos/assembled.jpg)
+
+| Boot menu | Inside |
+|---|---|
+| ![Boot menu](hardware/photos/boot-menu.jpg) | ![Inside](hardware/photos/internals.jpg) |
+
 Build (ESP32-P4, ESP-IDF 6.0):
 
 ```sh
